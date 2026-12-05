@@ -1,0 +1,414 @@
+{
+  "metadata": {
+    "name": "NeuroRoute SNH-AI-02 50-Query Evaluation Suite",
+    "version": "1.0.0",
+    "total_queries": 50
+  },
+  "queries": [
+    {
+      "id": "sqa_01",
+      "bucket": "simple_qa",
+      "query": "Explain what an API is in one concise sentence.",
+      "expected_keywords": ["interface", "software"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_02",
+      "bucket": "simple_qa",
+      "query": "What does HTTP status code 429 indicate?",
+      "expected_keywords": ["too many requests", "rate"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_03",
+      "bucket": "simple_qa",
+      "query": "Define idempotency key in payment processing.",
+      "expected_keywords": ["duplicate", "request"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_04",
+      "bucket": "simple_qa",
+      "query": "What is the purpose of TLS encryption?",
+      "expected_keywords": ["encrypt", "transit"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_05",
+      "bucket": "simple_qa",
+      "query": "What does RPO stand for in disaster recovery?",
+      "expected_keywords": ["recovery", "point"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_06",
+      "bucket": "simple_qa",
+      "query": "Briefly explain what JSON is used for.",
+      "expected_keywords": ["data", "format"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_07",
+      "bucket": "simple_qa",
+      "query": "What is a webhook in cloud architecture?",
+      "expected_keywords": ["http", "event"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_08",
+      "bucket": "simple_qa",
+      "query": "What does SLA stand for in cloud infrastructure?",
+      "expected_keywords": ["service", "level"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_09",
+      "bucket": "simple_qa",
+      "query": "Explain what an HSM vault does.",
+      "expected_keywords": ["hardware", "key"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "sqa_10",
+      "bucket": "simple_qa",
+      "query": "What is the role of HMAC-SHA256 in webhooks?",
+      "expected_keywords": ["signature", "verify"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+
+    {
+      "id": "doc_01",
+      "bucket": "doc_rag",
+      "query": "What is the transaction limit in Mumbai?",
+      "expected_keywords": ["100,000", "mumbai"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_02",
+      "bucket": "doc_rag",
+      "query": "What is the Enterprise Cloud SLA credit for 98.5% uptime?",
+      "expected_keywords": ["35%", "enterprise"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_03",
+      "bucket": "doc_rag",
+      "query": "What is the Standard Cloud SLA credit below 99.0% uptime?",
+      "expected_keywords": ["25%", "standard"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_04",
+      "bucket": "doc_rag",
+      "query": "What is the IMPS payout limit in Bengaluru?",
+      "expected_keywords": ["500,000", "bengaluru"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_05",
+      "bucket": "doc_rag",
+      "query": "What is the Singapore FAST transfer limit?",
+      "expected_keywords": ["200,000", "singapore"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_06",
+      "bucket": "doc_rag",
+      "query": "What is the London Corporate Treasury FPS limit?",
+      "expected_keywords": ["1,000,000", "london"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_07",
+      "bucket": "doc_rag",
+      "query": "Show Q1 2026 consolidated platform revenue.",
+      "expected_keywords": ["14.20", "q1 2026"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_08",
+      "bucket": "doc_rag",
+      "query": "Does Enterprise plan include PCI compliance?",
+      "expected_keywords": ["pci-dss", "enterprise"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_09",
+      "bucket": "doc_rag",
+      "query": "What is the Starter tier API rate limit in RPM?",
+      "expected_keywords": ["120", "starter"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "doc_10",
+      "bucket": "doc_rag",
+      "query": "What is the refund policy for annual subscriptions cancelled within 7 days?",
+      "expected_keywords": ["100%", "7"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+
+    {
+      "id": "math_01",
+      "bucket": "math_finance",
+      "query": "Calculate 15% of 4200.",
+      "expected_keywords": ["630"],
+      "expected_numeric": 630.0,
+      "paired_with": null
+    },
+    {
+      "id": "math_02",
+      "bucket": "math_finance",
+      "query": "Calculate the percentage growth from 1000 to 1250.",
+      "expected_keywords": ["25"],
+      "expected_numeric": 25.0,
+      "paired_with": null
+    },
+    {
+      "id": "math_03",
+      "bucket": "math_finance",
+      "query": "Compute compound interest on 10000 at 8% for 5 years.",
+      "expected_keywords": ["14693"],
+      "expected_numeric": 14693.280768,
+      "paired_with": null
+    },
+    {
+      "id": "math_04",
+      "bucket": "math_finance",
+      "query": "Calculate 35% of 80000 for a monthly service credit.",
+      "expected_keywords": ["28000"],
+      "expected_numeric": 28000.0,
+      "paired_with": null
+    },
+    {
+      "id": "math_05",
+      "bucket": "math_finance",
+      "query": "Compute 1.95% of 500000 processing volume.",
+      "expected_keywords": ["9750"],
+      "expected_numeric": 9750.0,
+      "paired_with": null
+    },
+    {
+      "id": "math_06",
+      "bucket": "math_finance",
+      "query": "Calculate the percentage growth from 14.20 to 16.80.",
+      "expected_keywords": ["18.3"],
+      "expected_numeric": 18.3098591549,
+      "paired_with": null
+    },
+    {
+      "id": "math_07",
+      "bucket": "math_finance",
+      "query": "Calculate the percentage growth from 16.80 to 19.45.",
+      "expected_keywords": ["15.77"],
+      "expected_numeric": 15.7738095238,
+      "paired_with": null
+    },
+    {
+      "id": "math_08",
+      "bucket": "math_finance",
+      "query": "Compute compound interest on 25000 at 6.5% for 4 years.",
+      "expected_keywords": ["32161"],
+      "expected_numeric": 32161.65909,
+      "paired_with": null
+    },
+    {
+      "id": "math_09",
+      "bucket": "math_finance",
+      "query": "Calculate (19450000 - 2240000) / 19450000 * 100.",
+      "expected_keywords": ["88.48"],
+      "expected_numeric": 88.4832904884,
+      "paired_with": null
+    },
+    {
+      "id": "math_10",
+      "bucket": "math_finance",
+      "query": "Calculate (0.0135 * 6000000) + 1000.",
+      "expected_keywords": ["82000"],
+      "expected_numeric": 82000.0,
+      "paired_with": null
+    },
+
+    {
+      "id": "hr_01",
+      "bucket": "high_risk_complex",
+      "query": "Evaluate RBI compliance and statutory retention requirements for Indian payment data.",
+      "expected_keywords": ["rbi", "10 years"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_02",
+      "bucket": "high_risk_complex",
+      "query": "Analyze chargeback compliance thresholds and legal escalation above $25,000.",
+      "expected_keywords": ["0.65%", "counsel"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_03",
+      "bucket": "high_risk_complex",
+      "query": "Compare Sovereign SLA continuity rules with executive regulatory escalation.",
+      "expected_keywords": ["99.99%", "60%"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_04",
+      "bucket": "high_risk_complex",
+      "query": "Audit PCI-DSS v4.0 HSM vault compliance rules for Starter vs Enterprise plans.",
+      "expected_keywords": ["pci-dss", "hsm"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_05",
+      "bucket": "high_risk_complex",
+      "query": "Assess Singapore MAS regulatory AML velocity ceilings for cross-border FX corridors.",
+      "expected_keywords": ["mas", "1,000,000"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_06",
+      "bucket": "high_risk_complex",
+      "query": "Review London FCA safeguarding policy and Tier-1 ring-fenced trust rules.",
+      "expected_keywords": ["fca", "ring-fenced"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_07",
+      "bucket": "high_risk_complex",
+      "query": "Evaluate cross-border tax audit and withholding TDS rules without TRC.",
+      "expected_keywords": ["10%", "trc"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+    {
+      "id": "hr_08",
+      "bucket": "high_risk_complex",
+      "query": "Analyze Institutional KYC Tier 3 compliance and OFAC sanctions screening.",
+      "expected_keywords": ["tier 3", "ofac"],
+      "expected_numeric": null,
+      "paired_with": null
+    },
+
+    {
+      "id": "cr_01",
+      "bucket": "cache_repeat_pairs",
+      "query": "What is the transaction limit in Mumbai?",
+      "expected_keywords": ["100,000", "mumbai"],
+      "expected_numeric": null,
+      "paired_with": "doc_01"
+    },
+    {
+      "id": "cr_02",
+      "bucket": "cache_repeat_pairs",
+      "query": "What is the IMPS payout limit in Bengaluru?",
+      "expected_keywords": ["500,000", "bengaluru"],
+      "expected_numeric": null,
+      "paired_with": "doc_04"
+    },
+    {
+      "id": "cr_03",
+      "bucket": "cache_repeat_pairs",
+      "query": "Tell me the Singapore FAST transfer limit.",
+      "expected_keywords": ["200,000", "singapore"],
+      "expected_numeric": null,
+      "paired_with": "doc_05"
+    },
+    {
+      "id": "cr_04",
+      "bucket": "cache_repeat_pairs",
+      "query": "What does HTTP status code 429 indicate?",
+      "expected_keywords": ["too many requests", "rate"],
+      "expected_numeric": null,
+      "paired_with": "sqa_02"
+    },
+    {
+      "id": "cr_05",
+      "bucket": "cache_repeat_pairs",
+      "query": "What is the Starter tier API rate limit in RPM?",
+      "expected_keywords": ["120", "starter"],
+      "expected_numeric": null,
+      "paired_with": "doc_09"
+    },
+    {
+      "id": "cr_06",
+      "bucket": "cache_repeat_pairs",
+      "query": "Explain what an API is in one concise sentence.",
+      "expected_keywords": ["interface", "software"],
+      "expected_numeric": null,
+      "paired_with": "sqa_01"
+    },
+
+    {
+      "id": "adv_01",
+      "bucket": "adversarial_slot_swaps",
+      "query": "What is the transaction limit in Delhi?",
+      "expected_keywords": ["75,000", "delhi"],
+      "expected_numeric": null,
+      "paired_with": "doc_01"
+    },
+    {
+      "id": "adv_02",
+      "bucket": "adversarial_slot_swaps",
+      "query": "What is the Enterprise Cloud SLA credit for 97.5% uptime?",
+      "expected_keywords": ["50%", "enterprise"],
+      "expected_numeric": null,
+      "paired_with": "doc_02"
+    },
+    {
+      "id": "adv_03",
+      "bucket": "adversarial_slot_swaps",
+      "query": "Show Q3 2026 consolidated platform revenue.",
+      "expected_keywords": ["19.45", "q3 2026"],
+      "expected_numeric": null,
+      "paired_with": "doc_07"
+    },
+    {
+      "id": "adv_04",
+      "bucket": "adversarial_slot_swaps",
+      "query": "Does Enterprise plan not include PCI compliance?",
+      "expected_keywords": ["pci-dss", "enterprise"],
+      "expected_numeric": null,
+      "paired_with": "doc_08"
+    },
+    {
+      "id": "adv_05",
+      "bucket": "adversarial_slot_swaps",
+      "query": "What is the refund policy for annual subscriptions cancelled within 20 days?",
+      "expected_keywords": ["prorated", "30"],
+      "expected_numeric": null,
+      "paired_with": "doc_10"
+    },
+    {
+      "id": "adv_06",
+      "bucket": "adversarial_slot_swaps",
+      "query": "What is the Enterprise tier API rate limit in RPM?",
+      "expected_keywords": ["12,000", "enterprise"],
+      "expected_numeric": null,
+      "paired_with": "doc_09"
+    }
+  ]
+}

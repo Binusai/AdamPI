@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-05T20:05:19.153332+00:00",
+  "total_queries": 44,
+  "alpha_cost_weight": 0.5,
+  "is_simulated": true,
+  "elapsed_wall_seconds": 32.305,
+  "results": [
+    {
+      "system_name": "Existing NeuroRoute",
+      "total_queries": 44,
+      "correct_count": 44,
+      "accuracy_pct": 100.0,
+      "verification_success_rate_pct": 100.0,
+      "total_cost_usd": 0.0059493,
+      "api_cost_per_query_usd": 0.00013521,
+      "cost_per_verified_answer_usd": 0.00013521,
+      "input_tokens": 29797,
+      "output_tokens": 4224,
+      "thinking_tokens": 3200,
+      "avg_latency_ms": 367.8,
+      "compression_savings_pct": 0.0,
+      "is_simulated": true
+    },
+    {
+      "system_name": "NeuroRoute + Adaptive Budget Controller",
+      "total_queries": 44,
+      "correct_count": 44,
+      "accuracy_pct": 100.0,
+      "verification_success_rate_pct": 100.0,
+      "total_cost_usd": 0.0050622,
+      "api_cost_per_query_usd": 0.00011505,
+      "cost_per_verified_answer_usd": 0.00011505,
+      "input_tokens": 28606,
+      "output_tokens": 4224,
+      "thinking_tokens": 1280,
+      "avg_latency_ms": 367.53,
+      "compression_savings_pct": 0.0,
+      "is_simulated": true
+    },
+    {
+      "system_name": "NeuroRoute + Context Compression",
+      "total_queries": 44,
+      "correct_count": 44,
+      "accuracy_pct": 100.0,
+      "verification_success_rate_pct": 100.0,
+      "total_cost_usd": 0.0058631,
+      "api_cost_per_query_usd": 0.00013325,
+      "cost_per_verified_answer_usd": 0.00013325,
+      "input_tokens": 28935,
+      "output_tokens": 4224,
+      "thinking_tokens": 3200,
+      "avg_latency_ms": 429.6,
+      "compression_savings_pct": 17.01,
+      "is_simulated": true
+    },
+    {
+      "system_name": "Complete Upgraded NeuroRoute (VQ-IBC + Compression)",
+      "total_queries": 44,
+      "correct_count": 44,
+      "accuracy_pct": 100.0,
+      "verification_success_rate_pct": 100.0,
+      "total_cost_usd": 0.005034,
+      "api_cost_per_query_usd": 0.00011441,
+      "cost_per_verified_answer_usd": 0.00011441,
+      "input_tokens": 28324,
+      "output_tokens": 4224,
+      "thinking_tokens": 1280,
+      "avg_latency_ms": 411.65,
+      "compression_savings_pct": 5.28,
+      "is_simulated": true
+    }
+  ]
+}

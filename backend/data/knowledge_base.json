@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "dataset_name": "NeuroRoute Enterprise FinTech & Cloud Ops Knowledge Base",
+    "version": "2026.3.1",
+    "domain": "FinTech Payments, Cloud Infrastructure SLA, Regulatory Compliance"
+  },
+  "documents": [
+    {
+      "id": "doc_sla_standard",
+      "title": "Standard Cloud SLA Uptime & Credit Schedule",
+      "category": "cloud_sla",
+      "entities": ["Standard", "SLA", "99.9%", "99.0%"],
+      "content": "Standard Tier Cloud SLA guarantees 99.9% monthly uptime across primary availability zones. If monthly uptime falls between 99.0% and 99.89%, customers receive a 10% service credit on affected monthly compute charges. If monthly uptime drops below 99.0%, customers receive a 25% service credit. Credit requests must be submitted within 30 calendar days of incident closure."
+    },
+    {
+      "id": "doc_sla_enterprise",
+      "title": "Enterprise Cloud SLA Uptime & Penalty Formula",
+      "category": "cloud_sla",
+      "entities": ["Enterprise", "SLA", "99.95%", "99.5%", "98.0%"],
+      "content": "Enterprise Tier Cloud SLA guarantees 99.95% monthly availability with active-active multi-region failover. For monthly uptime between 99.5% and 99.94%, the credit is 15% of monthly spend. For monthly uptime between 98.0% and 99.49%, the credit is 35% of monthly spend. Below 98.0% uptime, Enterprise customers receive a 50% service credit plus dedicated root-cause engineering review within 24 hours."
+    },
+    {
+      "id": "doc_sla_sovereign",
+      "title": "Sovereign Cloud SLA & Zero-RPO Continuity",
+      "category": "cloud_sla",
+      "entities": ["Sovereign", "SLA", "99.99%", "Zero-RPO"],
+      "content": "Sovereign Tier Cloud SLA guarantees 99.99% monthly uptime for regulated banking and healthcare workloads with Zero-RPO synchronous replication. Any breach below 99.99% triggers an automatic 20% credit; downtime exceeding 45 minutes in a calendar month triggers a 60% credit and executive escalation."
+    },
+    {
+      "id": "doc_reg_mumbai",
+      "title": "Mumbai Region Transaction Limits & Settlement Rules",
+      "category": "regional_limits",
+      "entities": ["Mumbai", "UPI", "NEFT", "RTGS", "INR", "RBI"],
+      "content": "In the Mumbai processing hub, instant retail settlement limits are capped at INR 100,000 per single UPI transaction and INR 2,500,000 daily per verified merchant account. High-value corporate RTGS transfers above INR 200,000 require dual-factor cryptographic approval and clear within 15 minutes during banking windows."
+    },
+    {
+      "id": "doc_reg_bengaluru",
+      "title": "Bengaluru Region API Merchant Limits & Instant Payouts",
+      "category": "regional_limits",
+      "entities": ["Bengaluru", "IMPS", "INR", "Merchant"],
+      "content": "In the Bengaluru processing hub, developer SaaS merchants on Growth tier have an instant IMPS payout cap of INR 500,000 per transaction and INR 5,000,000 daily rolling volume. Automated webhook settlement reconciliation runs every 5 minutes."
+    },
+    {
+      "id": "doc_reg_delhi",
+      "title": "Delhi NCR Government & Enterprise Transaction and Refund Limits",
+      "category": "regional_limits",
+      "entities": ["Delhi", "NCR", "INR", "Refund", "Transaction"],
+      "content": "In the Delhi NCR processing zone, automated self-serve transaction and refund approvals are capped at INR 75,000 per transaction and INR 1,500,000 per day. Transaction or refund requests exceeding INR 75,000 require regional compliance officer sign-off and settle within 3 business days."
+    },
+    {
+      "id": "doc_reg_singapore",
+      "title": "Singapore MAS Cross-Border Settlement Schedule",
+      "category": "regional_limits",
+      "entities": ["Singapore", "MAS", "SGD", "FAST"],
+      "content": "In the Singapore hub regulated by MAS, domestic FAST transfers allow up to SGD 200,000 per transaction. Cross-border FX corridors enforce a daily AML velocity ceiling of SGD 1,000,000 per entity unless pre-cleared under Institutional KYC Tier 3."
+    },
+    {
+      "id": "doc_reg_london",
+      "title": "London UK Faster Payments & FCA Safeguarding Policy",
+      "category": "regional_limits",
+      "entities": ["London", "UK", "FCA", "GBP", "FPS"],
+      "content": "In the London UK hub under FCA safeguarding rules, Faster Payments Service (FPS) transfers support up to GBP 1,000,000 per transaction for Corporate Treasury accounts, while Standard SME accounts are limited to GBP 250,000 daily. Client funds are held in segregated Tier-1 ring-fenced accounts."
+    },
+    {
+      "id": "doc_api_rate_limits",
+      "title": "API Rate Limits & Burst Quota Policy",
+      "category": "api_limits",
+      "entities": ["Starter", "Growth", "Enterprise", "429", "RPM"],
+      "content": "Public REST API rate limits scale by account tier: Starter allows 120 requests per minute (RPM) with burst 200; Growth allows 1,200 RPM with burst 2,000; Enterprise allows 12,000 RPM with dedicated token buckets. Exceeding limits returns HTTP 429 with a Retry-After header."
+    },
+    {
+      "id": "doc_pricing_schedule",
+      "title": "Payment Gateway Tiered Transaction Pricing",
+      "category": "pricing",
+      "entities": ["MDR", "Starter", "Enterprise", "Cross-Border"],
+      "content": "Standard domestic card processing carries a 1.95% Merchant Discount Rate (MDR) plus $0.15 fixed fee per transaction. Enterprise volume commitments above $5M monthly qualify for 1.35% MDR plus $0.10 fixed fee. Cross-border currency conversion adds a transparent 0.85% FX spread."
+    },
+    {
+      "id": "doc_fin_q1_2026",
+      "title": "Q1 2026 Consolidated Revenue & Inference Spend Report",
+      "category": "financials",
+      "entities": ["Q1 2026", "Revenue", "Gross Margin", "Cloud Spend"],
+      "content": "In Q1 2026, consolidated platform revenue reached $14.20 million with gross processing volume of $680 million. Direct infrastructure and AI inference cost totaled $2.13 million, yielding an 85.0% gross margin before R&D."
+    },
+    {
+      "id": "doc_fin_q2_2026",
+      "title": "Q2 2026 Consolidated Revenue & Margin Expansion",
+      "category": "financials",
+      "entities": ["Q2 2026", "Revenue", "Gross Margin"],
+      "content": "In Q2 2026, consolidated platform revenue grew to $16.80 million (+18.3% QoQ) on $790 million processing volume. AI inference optimization reduced LLM token spend per 1,000 queries by 41%, lifting gross margin to 86.9%."
+    },
+    {
+      "id": "doc_fin_q3_2026",
+      "title": "Q3 2026 Consolidated Revenue & Enterprise Growth",
+      "category": "financials",
+      "entities": ["Q3 2026", "Revenue", "Enterprise", "ARR"],
+      "content": "In Q3 2026, consolidated platform revenue reached $19.45 million (+15.8% QoQ) with Enterprise ARR crossing $48.0 million. Total inference and cloud compute cost held flat at $2.24 million despite a 34% surge in API query volume."
+    },
+    {
+      "id": "doc_comp_pcidss",
+      "title": "PCI-DSS v4.0 Cardholder Data & Tokenization Mandate",
+      "category": "compliance",
+      "entities": ["PCI-DSS", "v4.0", "PAN", "Enterprise", "HSM"],
+      "content": "All Enterprise and Sovereign plans include certified PCI-DSS v4.0 Level-1 compliance with hardware security module (HSM) vault tokenization. Starter plans do not include dedicated PCI-DSS HSM vault isolation unless the Security Add-On is enabled. Raw PAN storage outside the vault is strictly prohibited."
+    },
+    {
+      "id": "doc_comp_rbi_localization",
+      "title": "RBI Payment Data Localization & Retention Mandate",
+      "category": "compliance",
+      "entities": ["RBI", "India", "Mumbai", "Bengaluru", "Localization"],
+      "content": "Per RBI circular on Storage of Payment System Data, all end-to-end transaction logs, settlement records, and customer KYC artifacts originating in India (Mumbai, Bengaluru, Delhi hubs) must reside exclusively in domestic Indian data centers for a minimum statutory retention period of 10 years."
+    },
+    {
+      "id": "doc_comp_disputes",
+      "title": "High-Risk Chargeback & Dispute Escalation Thresholds",
+      "category": "compliance",
+      "entities": ["Chargeback", "Dispute", "Visa", "Mastercard", "Escalation"],
+      "content": "Any merchant whose monthly chargeback-to-transaction ratio exceeds 0.65% enters automated Enhanced Risk Monitoring. Single disputed transactions exceeding $25,000 or suspected regulatory/fraud violations must escalate immediately to Senior Compliance Counsel with immutable audit logs."
+    },
+    {
+      "id": "doc_refund_window",
+      "title": "Annual SaaS Subscription Cancellation & Refund Window",
+      "category": "billing_policy",
+      "entities": ["Annual", "Refund", "Cancellation", "7 days", "30 days"],
+      "content": "Self-serve annual SaaS subscriptions are eligible for a 100% full refund if cancelled within 7 calendar days of initial purchase and fewer than 1,000 production API calls were consumed. Cancellations between 8 and 30 calendar days receive a prorated credit unless custom dedicated cluster provisioning was executed."
+    },
+    {
+      "id": "doc_comp_tax_tds",
+      "title": "Cross-Border Tax Withholding (TDS/WHT) & TRC Mandate",
+      "category": "compliance",
+      "entities": ["TDS", "WHT", "Form 10F", "TRC", "10%"],
+      "content": "Cross-border B2B settlements may incur statutory withholding tax (TDS/WHT) under bilateral double-taxation avoidance treaties. Non-treaty technical service fee withholding defaults to 10% unless both a valid Form 10F and a current Tax Residency Certificate (TRC) are verified on file."
+    },
+    {
+      "id": "doc_comp_kyc_tier3",
+      "title": "Institutional KYC Tier 3 & OFAC Sanctions Screening Policy",
+      "category": "compliance",
+      "entities": ["KYC", "Tier 3", "OFAC", "SOC 2", "Sanctions"],
+      "content": "Institutional KYC Tier 3 is mandatory for Sovereign SLA accounts, regulated NBFCs, and cross-border treasury desks exceeding SGD 1,000,000 or GBP 1,000,000 daily volume. Tier 3 onboarding requires annual SOC 2 Type II attestation and automated sanctions screening against OFAC, UN, and EU watchlists."
+    }
+  ],
+  "static_domain_reference": "NEUROROUTE ENTERPRISE FINTECH & CLOUD INFRASTRUCTURE OPERATING MANUAL (REV 2026.3)\n\nSECTION 1: ARCHITECTURAL GOVERNANCE & DETERMINISTIC COMPUTATION STANDARDS\nAll production financial calculations, merchant payout reconciliations, SLA penalty credits, currency conversions, tax withholdings, compound interest schedules, and variance analyses must be computed using deterministic IEEE-754 floating-point or arbitrary-precision decimal arithmetic inside an isolated, AST-validated execution sandbox. Large language models are strictly forbidden from performing unverified mental arithmetic on customer billing amounts, ledger balances, regulatory thresholds, or SLA credit percentages. Whenever a user inquiry involves quantitative ratios, percentage deltas, margin computations, or invoice aggregations, the runtime must first extract exact numeric operands, execute the computation deterministically, verify numeric consistency between the sandbox output and any explanatory prose, and attach the verified computation trace to the audit receipt.\n\nSECTION 2: CLOUD SERVICE LEVEL AGREEMENTS (SLA) & REGIONAL AVAILABILITY MATRIX\nThe platform operates three primary SLA service tiers across five global clearing zones: Mumbai, Bengaluru, Delhi NCR, Singapore, and London. Availability is measured over rolling calendar months excluding scheduled maintenance windows announced at least 72 hours in advance via status webhooks.\n2.1 Standard Tier SLA: Guarantees 99.90% monthly uptime. Downtime between 43.8 minutes and 438 minutes (99.00% to 99.89% availability) entitles the subscriber to a 10% credit against affected monthly compute fees. Availability below 99.00% entitles the subscriber to a 25% credit. Claims must be logged within 30 days of incident postmortem publication.\n2.2 Enterprise Tier SLA: Guarantees 99.95% monthly uptime backed by active-active multi-zone failover and automated circuit breakers. Availability between 99.50% and 99.94% triggers a 15% credit; availability between 98.00% and 99.49% triggers a 35% credit; availability below 98.00% triggers a 50% credit plus mandatory 24-hour engineering root-cause review.\n2.3 Sovereign Tier SLA: Designed for systemically important financial institutions and regulated healthcare clearinghouses requiring 99.99% monthly uptime and Zero-RPO synchronous cross-zone state replication. Any availability below 99.99% triggers an automatic 20% credit; cumulative monthly unavailability exceeding 45 minutes triggers a 60% credit and executive governance escalation.\n\nSECTION 3: REGIONAL SETTLEMENT LIMITS, RAILS & REGULATORY LOCALIZATION\nPayment rails, settlement caps, and compliance controls vary strictly by clearing jurisdiction. Automated systems must never conflate regional policies across cities or regulatory bodies:\n3.1 Mumbai Hub (RBI Jurisdiction): Primary domestic high-throughput clearing center. Instant retail UPI settlement is capped at INR 100,000 per transaction and INR 2,500,000 daily per KYB-verified merchant. Corporate RTGS transfers exceeding INR 200,000 require dual-factor hardware cryptographic approval and settle within 15 minutes during RBI RTGS operating windows. All payment logs originating in Mumbai must remain physically stored within Indian sovereign data centers for 10 years.\n3.2 Bengaluru Hub (RBI Jurisdiction): Dedicated to high-frequency developer SaaS payouts and marketplace disbursements. Growth-tier merchants receive an instant IMPS payout limit of INR 500,000 per transaction and INR 5,000,000 rolling 24-hour ceiling. Automated webhook reconciliation executes at 5-minute intervals with idempotency keys enforced for 72 hours.\n3.3 Delhi NCR Hub (RBI Jurisdiction): Serves public-sector integrations and enterprise refund workflows. Self-service automated refunds are strictly capped at INR 75,000 per transaction and INR 1,500,000 daily per merchant ID. Refunds above INR 75,000 route to regional compliance queue with a 3-business-day settlement SLA.\n3.4 Singapore Hub (MAS Jurisdiction): Governed by the Monetary Authority of Singapore Payment Services Act. Domestic FAST transfers support up to SGD 200,000 per transaction. Cross-border FX treasury corridors enforce a daily anti-money-laundering velocity cap of SGD 1,000,000 per corporate entity unless pre-authorized under Institutional KYC Tier 3.\n3.5 London Hub (FCA Jurisdiction): Regulated by the UK Financial Conduct Authority under safeguarding rules. Faster Payments Service (FPS) corporate treasury accounts permit up to GBP 1,000,000 per transfer, while SME accounts are capped at GBP 250,000 daily. Safeguarded balances reside in segregated Tier-1 ring-fenced trust accounts reconciled daily at 17:00 GMT.\n\nSECTION 4: API RATE LIMITING, BURST BUCKETS & TENANT ISOLATION\nTenant isolation is mandatory across all semantic caches, vector retrieval indices, webhook queues, and inference billing ledgers. A cache entry populated by Tenant A must never be served to Tenant B regardless of embedding cosine similarity. Rate limits use distributed token buckets per API key:\n4.1 Starter Tier: 120 requests per minute (RPM), burst capacity 200 requests, maximum payload 2 MB, standard shared inference pool.\n4.2 Growth Tier: 1,200 RPM, burst capacity 2,000 requests, maximum payload 10 MB, priority cache prefix pinning.\n4.3 Enterprise Tier: 12,000 RPM, dedicated token buckets, custom burst agreements, isolated KMS encryption keys, and private VPC peering.\n4.4 Backpressure Behavior: Requests exceeding bucket tokens receive HTTP 429 Too Many Requests with exponential Retry-After jitter. Clients must honor Retry-After headers and avoid tight retry loops.\n\nSECTION 5: PCI-DSS V4.0, TOKENIZATION & HIGH-RISK DISPUTE PROTOCOLS\nCardholder Primary Account Numbers (PAN) and sensitive authentication data must never enter LLM context windows, application log streams, or semantic cache entries. Enterprise and Sovereign subscriptions include PCI-DSS v4.0 Level-1 certified HSM vault tokenization by default; Starter subscriptions do not include dedicated HSM vault isolation unless the Security Add-On is explicitly provisioned. Any merchant exceeding a 0.65% monthly chargeback-to-transaction ratio enters Enhanced Risk Monitoring with 10% rolling reserve holdback for 90 days. Single disputed transactions above $25,000, suspected sanctions matches, or statutory audit inquiries require immediate escalation to Senior Compliance Counsel and must preserve full immutable request-to-execution telemetry.\n\nSECTION 6: CONSOLIDATED 2026 FINANCIAL PERFORMANCE BASELINES (AUDITED INTERNAL REFERENCE)\n6.1 Q1 2026 Baseline: Consolidated revenue $14.20M; gross processing volume $680M; infrastructure and AI inference cost $2.13M; gross margin 85.0%. Average cost per 1,000 AI-assisted support resolutions was $4.82 before compiler deployment.\n6.2 Q2 2026 Baseline: Consolidated revenue $16.80M (+18.3% QoQ); gross processing volume $790M; infrastructure and AI inference cost $2.19M; gross margin 86.9%. Deployment of deterministic math offloading and thinking-budget clamping reduced LLM token spend per 1,000 queries by 41%.\n6.3 Q3 2026 Baseline: Consolidated revenue $19.45M (+15.8% QoQ); Enterprise ARR $48.0M; infrastructure and AI inference cost $2.24M despite 34% higher API query volume, demonstrating sub-linear inference cost scaling via implicit prefix caching and slot-verified semantic micro-caching.\n\nSECTION 7: TAX WITHHOLDING, INVOICING & CANCELLATION POLICY\nAnnual SaaS contracts qualify for a 100% refund within 7 calendar days of initial activation provided fewer than 1,000 production API requests have been executed. Cancellations between day 8 and day 30 receive a prorated account credit unless dedicated single-tenant hardware was provisioned. Cross-border B2B settlements may incur statutory withholding tax (TDS/WHT) depending on bilateral double-taxation avoidance treaties; standard non-treaty withholding defaults to 10% on technical service fees unless valid Form 10F and Tax Residency Certificate (TRC) are verified on file.\n\nSECTION 8: INCIDENT RESPONSE, ESCALATION MATRIX & TELEMETRY AUDITABILITY\nEvery automated AI inference decision must emit an auditable receipt containing: (a) compiled Intermediate Representation (IR) task classification and risk tier; (b) multi-objective utility score and rejected counterfactual plans; (c) pre-call cache-boundary prediction including model-specific cache floor and schema pruning decision; (d) post-call provider billing telemetry separating uncached input tokens, cached input tokens, visible output tokens, and hidden thinking tokens; and (e) deterministic verification signals (sandbox execution status, RAG entity grounding score, and constrained-slot cache check). Simulated or fallback telemetry must always be explicitly flagged and must never be presented as measured provider billing data. Automated escalation triggers whenever verification fails, retrieved evidence fails to ground numeric or entity claims, or high-risk compliance rules apply.\n\nSECTION 9: DEVELOPER TOOLING CONTRACTS & SCHEMA STABILITY INVARIANTS\nTo maximize implicit prefix cache hits on Gemini 2.5 (2,048-token floor) and Gemini 3.x/4.x (4,096-token floor), all static system instructions, registered tool definitions, and reference manual excerpts must appear ahead of dynamic per-request variables. Tool schemas must be sorted lexicographically by tool name with JSON object keys serialized deterministically. Dynamic user queries, session identifiers, timestamps, and per-turn uploaded attachments must reside strictly at the tail of the prompt payload. Before pruning unused tools from a request, the Cache-Boundary Compiler must evaluate whether pruning pushes the static prefix beneath the target model's implicit cache floor; whenever retaining full sorted schemas preserves a net-cheaper cache discount, the compiler must suppress pruning and document the mathematical break-even proof in the inspection receipt.\n\nSECTION 10: DATA RETENTION, OBSERVABILITY & CONTINUOUS OPTIMIZATION GUARDRAILS\nOperational telemetry records are persisted in append-only local storage for offline ablation analysis and bounded contextual bandit updates. Preference adaptation via LinUCB is initialized from validated benchmark priors and strictly prohibited from violating user-configured maximum cost (max_cost_usd) or maximum latency (max_latency_ms) constraints, and prohibited from bypassing mandatory verification nodes on high-risk compliance or financial advice queries. All regional settlement rules, tax rates, SLA tiers, and quarterly metrics documented in this operating manual constitute authoritative ground truth for retrieval-augmented verification.\n\nSECTION 11: ADDITIONAL OPERATIONAL APPENDIX & EDGE-CASE PROCEDURES\n11.1 Partial Outage Credit Proration: When an outage affects only one regional hub (for example, Mumbai or Singapore) while other hubs remain healthy, SLA credits apply strictly to compute and transaction fees billed to that affected hub during the billing period. Multi-region active-active failover traffic automatically absorbed by secondary zones without violating end-to-end transaction latency SLOs does not count as downtime.\n11.2 Currency Rounding & Precision: All USD monetary amounts in billing telemetry are tracked to 10 decimal places internally to prevent micro-token rounding drift across high-volume API workloads, while customer invoices round to the nearest cent ($0.01) using half-even banker's rounding at monthly statement finalization.\n11.3 Chargeback Representment Deadlines: Merchants contesting disputed card transactions must submit compelling evidence (signed delivery receipts, IP geolocation match, device fingerprint, and 3DS authentication logs) within 7 calendar days for Visa claims and 10 calendar days for Mastercard claims. Late submissions automatically forfeit representment rights.\n11.4 Webhook Signature Verification: All inbound and outbound settlement webhooks use HMAC-SHA256 signatures with a 300-second replay tolerance window. Endpoints failing signature verification or returning non-2xx responses retry with exponential backoff at 1m, 5m, 15m, 1h, and 6h intervals before dead-letter archival.\n11.5 Sandbox Security Policy: Any mathematical expression submitted for automated calculation is parsed into an Abstract Syntax Tree (AST) and checked against a strict allowlist of arithmetic and statistical operators. File system I/O, network sockets, module imports, dunder attribute traversal, and unbounded exponentiation are rejected prior to evaluation.\n\nSECTION 12: KYB / KYC VERIFICATION TIERS & MERCHANT ONBOARDING CONTROLS\n12.1 Tier 1 Starter KYB: Automated PAN/GSTIN or corporate registry check with micro-deposit bank verification. Maximum monthly settlement cap is $50,000 equivalent, with standard T+2 payout cadence and no access to instant cross-border FX corridors.\n12.2 Tier 2 Growth KYB: Requires beneficial ownership attestation (>25% UBO disclosure), audited bank statements for trailing 6 months, and live webhook endpoint TLS certificate validation. Unlocks T+0 instant payouts in Bengaluru and Mumbai hubs up to statutory daily ceilings.\n12.3 Tier 3 Institutional KYC/KYB: Mandatory for Sovereign SLA accounts, regulated NBFCs, and cross-border treasury desks exceeding SGD 1,000,000 or GBP 1,000,000 daily volume. Requires annual SOC 2 Type II attestation, sanctions screening against OFAC, UN, EU, and domestic watchlists, and dedicated compliance officer contact registration.\n\nSECTION 13: INFERENCE BUDGETING, THINKING TOKENS & COST ATTRIBUTION\n13.1 Visible vs. Hidden Output Billing: All reasoning or thinking tokens emitted internally by Gemini 2.5, 3.x, or 4.x models are billed at the model's standard output token rate and count against configured output token limits. Simple factual lookups, deterministic tool explanations, and schema transformations must clamp reasoning effort to minimum supported settings (thinking_budget=0 on Gemini 2.5; thinking_level=LOW on Gemini 3.x/4.x).\n13.2 Context-Cliff Guardrails: High-tier reasoning models enforce tiered pricing cliffs at elevated context lengths. NeuroRoute's compiler enforces hard max_cost_usd and max_latency_ms ceilings before dispatch, rejecting any candidate DAG whose projected cost or latency breaches caller SLOs.\n13.3 Counterfactual Transparency: Every compiled decision retains both the executed DAG path and rejected counterfactual alternatives with explicit cost, latency, quality, and utility comparisons. Counterfactual estimates are always flagged separately from live measured billing receipts.\n\nSECTION 14: DISASTER RECOVERY, FAILOVER SLOS & KEY ROTATION\n14.1 Regional Failover Matrix: Mumbai primary traffic fails over to Hyderabad DR within 15 seconds RPO=0 for Sovereign tier and RPO<=30 seconds for Enterprise tier. Singapore traffic fails over across three isolated availability zones within 10 seconds. London FPS traffic maintains active-passive bank-rail redundancy across clearing sponsor banks.\n14.2 Cryptographic Key Rotation: API signing secrets, HMAC webhook keys, and HSM master wrapping keys rotate every 90 calendar days with a 48-hour dual-key overlap window to guarantee zero dropped settlement callbacks.\n14.3 Audit Log Immutability: Every compliance escalation, high-value refund approval, chargeback representment, and inference compiler decision is written to write-once append-only audit storage with SHA-256 hash chaining.\n\nSECTION 15: DEVELOPER SANDBOX, TESTING & RATE-LIMIT EXEMPTIONS\n15.1 Sandbox Environments: Non-production test keys simulate UPI, IMPS, FAST, and FPS settlement rails deterministically using synthetic merchant IDs and never move real funds or write into production tenant semantic caches.\n15.2 Burst Quota Exemptions: Scheduled quarterly financial reconciliation batches may request temporary Growth or Enterprise RPM burst elevation 48 hours prior to close-of-quarter processing."
+}

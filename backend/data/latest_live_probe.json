@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-03T13:59:02.825729+00:00",
+  "model_name": "gemini-2.5-flash",
+  "is_simulated": true,
+  "fallback_reason": null,
+  "total_tokens_consumed": 7935,
+  "total_cost_usd": 0.00343479,
+  "cache_hit_verified_on_call_2": true,
+  "cache_bust_verified_on_call_3": true,
+  "thinking_delta_verified_on_call_4": true,
+  "steps": [
+    {
+      "step_id": "call_1_warmup",
+      "title": "Call 1: Cache Warmup (Above Floor)",
+      "purpose": "Populate implicit prefix cache with deterministic prefix > model cache floor.",
+      "response_preview": "[SIMULATED:gemini-2.5-flash] Compiled response for query.",
+      "telemetry": {
+        "model_used": "gemini-2.5-flash",
+        "thinking_param_sent": {
+          "thinking_budget": 0
+        },
+        "prompt_tokens": 2370,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 2370,
+        "visible_output_tokens": 96,
+        "thinking_tokens": 0,
+        "actual_cost_usd": 0.000951,
+        "latency_ms": 550.0,
+        "cache_prediction": {
+          "model_name": "gemini-2.5-flash",
+          "estimated_static_prefix_tokens": 2353,
+          "model_cache_floor_tokens": 2048,
+          "pruning_applied": true,
+          "pruning_decision_reason": "Cold warmup call above model cache floor; populates implicit prefix cache at standard uncached input rate for subsequent calls.",
+          "predicted_cache_hit": false,
+          "projected_cached_tokens": 0,
+          "projected_input_cost_usd": 0.0007101,
+          "naive_input_cost_usd": 0.0007101
+        },
+        "prediction_matched_telemetry": true,
+        "is_simulated": true
+      }
+    },
+    {
+      "step_id": "call_2_cache_hit",
+      "title": "Call 2: Cache Hit Proof (Identical Prefix)",
+      "purpose": "Send byte-identical static prefix + new tail query to confirm cached_tokens > 0.",
+      "response_preview": "[SIMULATED:gemini-2.5-flash] Compiled response for query.",
+      "telemetry": {
+        "model_used": "gemini-2.5-flash",
+        "thinking_param_sent": {
+          "thinking_budget": 0
+        },
+        "prompt_tokens": 2372,
+        "cached_tokens": 2353,
+        "uncached_input_tokens": 19,
+        "visible_output_tokens": 96,
+        "thinking_tokens": 0,
+        "actual_cost_usd": 0.00031629,
+        "latency_ms": 550.0,
+        "cache_prediction": {
+          "model_name": "gemini-2.5-flash",
+          "estimated_static_prefix_tokens": 2353,
+          "model_cache_floor_tokens": 2048,
+          "pruning_applied": true,
+          "pruning_decision_reason": "Pruned prefix (2353 tokens) still crosses cache floor (2048); pruning applied while preserving 90% cache discount.",
+          "predicted_cache_hit": true,
+          "projected_cached_tokens": 2353,
+          "projected_input_cost_usd": 0.00007539,
+          "naive_input_cost_usd": 0.0007107
+        },
+        "prediction_matched_telemetry": true,
+        "is_simulated": true
+      }
+    },
+    {
+      "step_id": "call_3_cache_bust",
+      "title": "Call 3: Adversarial Cache-Bust Proof",
+      "purpose": "Inject volatile timestamp at Token 0 to prove prefix instability drops cached_tokens to 0.",
+      "response_preview": "[SIMULATED:gemini-2.5-flash] Compiled response for query.",
+      "telemetry": {
+        "model_used": "gemini-2.5-flash",
+        "thinking_param_sent": {
+          "thinking_budget": 0
+        },
+        "prompt_tokens": 2384,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 2384,
+        "visible_output_tokens": 96,
+        "thinking_tokens": 0,
+        "actual_cost_usd": 0.0009552,
+        "latency_ms": 550.0,
+        "cache_prediction": {
+          "model_name": "gemini-2.5-flash",
+          "estimated_static_prefix_tokens": 2366,
+          "model_cache_floor_tokens": 2048,
+          "pruning_applied": true,
+          "pruning_decision_reason": "Volatile token injected at index 0; prefix cache invalidated.",
+          "predicted_cache_hit": false,
+          "projected_cached_tokens": 0,
+          "projected_input_cost_usd": 0.000714,
+          "naive_input_cost_usd": 0.000714
+        },
+        "prediction_matched_telemetry": true,
+        "is_simulated": true
+      }
+    },
+    {
+      "step_id": "call_4_thinking_high",
+      "title": "Call 4: Thinking Control Proof (HIGH Effort)",
+      "purpose": "Compare hidden thoughts_token_count at HIGH effort vs LOW/0 effort in Calls 1-2.",
+      "response_preview": "[SIMULATED:gemini-2.5-flash] Compiled response for query.",
+      "telemetry": {
+        "model_used": "gemini-2.5-flash",
+        "thinking_param_sent": {
+          "thinking_budget": 2048
+        },
+        "prompt_tokens": 41,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 41,
+        "visible_output_tokens": 96,
+        "thinking_tokens": 384,
+        "actual_cost_usd": 0.0012123,
+        "latency_ms": 550.0,
+        "cache_prediction": {
+          "model_name": "gemini-2.5-flash",
+          "estimated_static_prefix_tokens": 14,
+          "model_cache_floor_tokens": 2048,
+          "pruning_applied": true,
+          "pruning_decision_reason": "Prefix below model cache floor (14 < 2048); pruning applied to reduce raw input spend.",
+          "predicted_cache_hit": false,
+          "projected_cached_tokens": 0,
+          "projected_input_cost_usd": 0.0000114,
+          "naive_input_cost_usd": 0.0000114
+        },
+        "prediction_matched_telemetry": true,
+        "is_simulated": true
+      }
+    }
+  ]
+}
