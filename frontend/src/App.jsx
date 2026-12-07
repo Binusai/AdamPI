@@ -66,7 +66,7 @@ export default function App() {
               onClick={() => setActiveTab("home")}
               className="text-[17px] font-semibold tracking-[-0.025em] text-[#1d1d1f] transition-opacity hover:opacity-75"
             >
-              AdamPi
+              AdamPI
             </button>
             <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#d2d2d7] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6e6e73] xl:inline-block">
               SNH-AI-02

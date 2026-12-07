@@ -419,7 +419,7 @@ def create_app(
         use_simulate = (not has_live_key) if req.simulate is None else req.simulate
 
         raw_sys = (
-            "You are a helpful enterprise and general AI assistant. "
+            "You are a helpful general AI assistant. "
             "Answer the user accurately and thoroughly using any provided conversation context and tool declarations."
         )
         history_block = "\n".join(

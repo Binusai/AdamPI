@@ -97,12 +97,12 @@ function ChatColumn({
             <div className="max-w-md space-y-2">
               <p className="text-[16px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                 {isNeuro
-                  ? "Ready with NeuroRoute Optimization"
-                  : "Baseline Chatbot (No NeuroRoute)"}
+                  ? "Ready with AdamPI Optimization"
+                  : "Baseline Chatbot (Without AdamPI)"}
               </p>
               <p className="text-[13px] leading-relaxed text-[#6e6e73]">
                 {isNeuro
-                  ? "Sends your prompt through AdamPi VQ-IBC budget allocation, PII redaction, micro-cache lookup, AST math sandbox, and dynamic thinking control."
+                  ? "Sends your prompt through AdamPI VQ-IBC budget allocation, PII redaction, micro-cache lookup, AST math sandbox, and dynamic thinking control."
                   : "Sends your raw prompt, unpruned tool schemas, full conversation history, and fixed high thinking directly to the connected API."}
               </p>
             </div>
@@ -212,8 +212,8 @@ function ChatColumn({
             }}
             placeholder={
               isNeuro
-                ? "Message AdamPi Chatbot..."
-                : "Message Raw Baseline Chatbot (without AdamPi)..."
+                ? "Message AdamPI Chatbot..."
+                : "Message Raw Baseline Chatbot (without AdamPI)..."
             }
             className="max-h-28 flex-1 resize-none bg-transparent py-1 text-[13.5px] text-[#1d1d1f] placeholder-[#6e6e73] focus:outline-none"
           />
@@ -545,7 +545,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
           <div className="flex flex-wrap items-center gap-5">
             <div>
               <div className="text-[11px] font-medium text-[#6e6e73]">
-                Without AdamPi (Left)
+                Without AdamPI (Left)
               </div>
               <div className="font-mono text-[14px] font-semibold text-[#1d1d1f]">
                 {rawTotals.tokens.toLocaleString()} tok · {fmtUsd(rawTotals.cost)}
@@ -553,7 +553,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
             </div>
             <div>
               <div className="text-[11px] font-medium text-[#6e6e73]">
-                With AdamPi (Right)
+                With AdamPI (Right)
               </div>
               <div className="font-mono text-[14px] font-semibold text-[#0071e3]">
                 {neuroTotals.tokens.toLocaleString()} tok · {fmtUsd(neuroTotals.cost)}
@@ -623,7 +623,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
       >
         {compareMode && (
           <ChatColumn
-            title="Standard API (Without AdamPi)"
+            title="Standard API (Without AdamPI)"
             subtitle={`Direct ${modelName} call · No Cache · Full Tools · Fixed High Thinking`}
             variant="raw"
             messages={rawMessages}
@@ -638,13 +638,13 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
         <ChatColumn
           title={
             compareMode
-              ? "AdamPi Runtime (With Our System)"
-              : "AdamPi Assistant"
+              ? "AdamPI Runtime (With Our System)"
+              : "AdamPI Assistant"
           }
           subtitle={
             compareMode
               ? "VQ-IBC Budget + Micro-Cache + AST Math + Pruned Tools + PII Shield"
-              : "ChatGPT-style workspace powered by AdamPi VQ-IBC & Security Shield"
+              : "ChatGPT-style workspace powered by AdamPI VQ-IBC & Security Shield"
           }
           variant="neuroroute"
           messages={neuroMessages}

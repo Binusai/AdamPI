@@ -130,7 +130,7 @@ export default function TokensCostPage({ onBackToChat }) {
             {wallet.total_tokens_used.toLocaleString()}
           </div>
           <div className="mt-1 font-mono text-[11px] text-[#6e6e73]">
-            AdamPi: {wallet.neuroroute_tokens_used.toLocaleString()} · Raw:{" "}
+            AdamPI: {wallet.neuroroute_tokens_used.toLocaleString()} · Raw:{" "}
             {wallet.raw_tokens_used.toLocaleString()}
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function TokensCostPage({ onBackToChat }) {
         </div>
         <div className="mt-3 flex flex-wrap gap-6 text-[12px] text-[#6e6e73]">
           <span>
-            AdamPi Spend:{" "}
+            AdamPI Spend:{" "}
             <strong className="font-mono text-[#0071e3]">
               {fmtUsd(wallet.neuroroute_cost_usd)}
             </strong>{" "}
@@ -228,7 +228,7 @@ export default function TokensCostPage({ onBackToChat }) {
                             : "bg-[#eff6ff] text-[#0071e3]"
                         }`}
                       >
-                        {isRaw ? "Raw Baseline" : "AdamPi"}
+                        {isRaw ? "Raw Baseline" : "AdamPI"}
                       </span>
                       <span className="font-mono text-[11px] text-[#6e6e73]">
                         {rec.chosen_plan_id}

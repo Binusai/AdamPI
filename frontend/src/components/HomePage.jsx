@@ -125,7 +125,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
           <div className="lg:col-span-6">
             <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-[#d2d2d7] bg-white px-3.5 py-1 text-[12px] font-medium text-[#6e6e73] shadow-2xs">
               <span className="dot-pulse h-2 w-2 rounded-full bg-[#0071e3]" />
-              <span>AdamPi · Adaptive AI Inference Layer</span>
+              <span>AdamPI · Adaptive AI Inference Layer</span>
             </div>
 
             <h1 className="reveal-up-delay-1 mt-6 text-[40px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#1d1d1f] sm:text-[54px]">
@@ -135,7 +135,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
             </h1>
 
             <p className="reveal-up-delay-2 mt-5 max-w-[520px] text-[16.5px] leading-[1.55] text-[#6e6e73]">
-              <strong className="font-medium text-[#1d1d1f]">AdamPi</strong> sits cleanly between your
+              <strong className="font-medium text-[#1d1d1f]">AdamPI</strong> sits cleanly between your
               product and any LLM API — scrubbing secrets pre-call, offloading math locally, caching
               verified answers at $0, and cutting token burn without lowering accuracy.
             </p>
@@ -253,7 +253,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-[#d2d2d7] bg-white p-3.5">
                   <div className="text-[11px] font-medium text-[#6e6e73]">
-                    Without AdamPi
+                    Without AdamPI
                   </div>
                   <div className="mt-1 font-mono text-[18px] font-semibold text-[#1d1d1f]">
                     {scenario.rawTokens}
@@ -265,7 +265,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
 
                 <div className="rounded-2xl border border-[#0071e3]/35 bg-[#eff6ff]/70 p-3.5">
                   <div className="text-[11px] font-medium text-[#0071e3]">
-                    With AdamPi
+                    With AdamPI
                   </div>
                   <div className="mt-1 font-mono text-[18px] font-semibold text-[#0071e3]">
                     {scenario.adampiTokens}
@@ -285,7 +285,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="font-mono text-[11.5px] font-medium uppercase tracking-wider text-[#0071e3]">
-              Inside AdamPi
+              Inside AdamPI
             </span>
             <h2 className="mt-1.5 text-[28px] font-semibold tracking-[-0.025em] text-[#1d1d1f] sm:text-[34px]">
               Six layers working before a single token is wasted.
@@ -337,7 +337,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
               See the difference side by side.
             </h3>
             <p className="mt-1 text-[14px] text-[#6e6e73]">
-              Send the exact same prompt to a raw chatbot and AdamPi, then inspect your live token wallet.
+              Send the exact same prompt to a raw chatbot and AdamPI, then inspect your live token wallet.
             </p>
           </div>
 

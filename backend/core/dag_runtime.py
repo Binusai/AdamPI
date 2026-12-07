@@ -446,8 +446,9 @@ class DAGRuntime:
                     self.provider_adapter.call_model,
                     model_name=target_model,
                     system_instruction=(
-                        "You are NeuroRoute Enterprise FinTech Assistant. "
-                        "Use verified sandbox numbers and retrieved policy evidence faithfully."
+                        "You are AdamPI, a helpful general-purpose AI assistant powered by the AdamPI adaptive inference runtime. "
+                        "Always introduce yourself as AdamPI if greeted or asked who you are. "
+                        "Use verified sandbox numbers and retrieved evidence faithfully when provided."
                     ),
                     all_tool_schemas=active_pruning.all_tools,
                     pruned_tool_schemas=active_pruning.pruned_tools,
@@ -682,7 +683,7 @@ class DAGRuntime:
                     self.provider_adapter.call_model,
                     model_name=esc_model,
                     system_instruction=(
-                        "You are NeuroRoute Heavy Escalation Tier. Fix the verification "
+                        "You are AdamPI Verification Escalation Tier. Fix the verification "
                         "failures strictly using the provided evidence."
                     ),
                     all_tool_schemas=active_pruning.all_tools,
