@@ -14,6 +14,7 @@ from typing import Any, Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from backend.core.benchmark_runner import (
@@ -237,7 +238,8 @@ def create_app(
     async def add_security_headers(request: Request, call_next: Any) -> Any:
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path.startswith("/api"):
+            response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -252,13 +254,39 @@ def create_app(
             )
         return application.state.control_plane
 
-    @application.get("/")
-    def root_status() -> dict[str, str]:
-        return {
-            "status": "ok",
-            "service": "NeuroRoute Inference Control Plane",
-            "health": "/api/health",
-        }
+    @application.get("/", response_model=None)
+    def root_status(request: Request) -> Any:
+        accept = request.headers.get("accept", "")
+        if "text/html" in accept:
+            return HTMLResponse(
+                content=(
+                    "<!doctype html><html><head><meta charset='utf-8'>"
+                    "<title>AdamPI API Backend</title></head>"
+                    "<body style='font-family:-apple-system,BlinkMacSystemFont,sans-serif;"
+                    "background:#ffffff;color:#1d1d1f;display:flex;align-items:center;"
+                    "justify-content:center;min-height:100vh;margin:0;'>"
+                    "<div style='border:1px solid #d2d2d7;background:#f5f5f7;border-radius:20px;"
+                    "padding:28px 34px;max-width:460px;text-align:center;'>"
+                    "<div style='display:inline-flex;align-items:center;gap:8px;font-size:12px;"
+                    "font-weight:600;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;"
+                    "padding:4px 12px;border-radius:999px;'>● Running</div>"
+                    "<h1 style='margin:14px 0 6px;font-size:24px;letter-spacing:-0.02em;'>"
+                    "AdamPI Inference Backend</h1>"
+                    "<p style='margin:0 0 18px;font-size:14px;color:#6e6e73;line-height:1.5;'>"
+                    "FastAPI control plane is active and serving your live Vercel frontend.</p>"
+                    "<a href='/api/health' style='display:inline-block;background:#0071e3;"
+                    "color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;"
+                    "font-size:13px;font-weight:500;'>Inspect /api/health</a>"
+                    "</div></body></html>"
+                )
+            )
+        return JSONResponse(
+            {
+                "status": "ok",
+                "service": "AdamPI Adaptive Inference Control Plane",
+                "health": "/api/health",
+            }
+        )
 
     @application.get("/api/health")
     def health() -> dict[str, Any]:
