@@ -305,26 +305,31 @@ class GeminiProviderAdapter:
             return True, "groq_gateway"
         return False, "offline_simulation"
 
-    def _resolve_gateway(self, requested_model: str) -> Optional[tuple[str, str, str]]:
-        """Resolve (base_url, bearer_key, mapped_model) for OpenAI-compatible gateways."""
+    def _resolve_gateways(self, requested_model: str) -> list[tuple[str, str, str]]:
+        """Return ordered failover list of (base_url, bearer_key, mapped_model) targets."""
         if not self.allow_gateway_fallback:
-            return None
+            return []
+        targets: list[tuple[str, str, str]] = []
         if self.hidevs_key:
             mapped = self._HIDEVS_MODEL_MAP.get(requested_model, "gemini-3.5-flash-lite")
-            return self.hidevs_base_url, self.hidevs_key, mapped
-        if self.openrouter_key:
-            return (
-                "https://openrouter.ai/api/v1",
-                self.openrouter_key,
-                f"google/{requested_model}" if "gemini" in requested_model else requested_model,
-            )
+            targets.append((self.hidevs_base_url, self.hidevs_key, mapped))
         if self.groq_key:
-            return (
-                "https://api.groq.com/openai/v1",
-                self.groq_key,
-                "llama-3.1-8b-instant",
+            groq_model = (
+                "openai/gpt-oss-120b"
+                if any(k in requested_model for k in ("3.6", "heavy", "4-", "pro"))
+                else "qwen/qwen3.8-27b"
             )
-        return None
+            targets.append(("https://api.groq.com/openai/v1", self.groq_key, groq_model))
+        if self.openrouter_key:
+            targets.append(
+                ("https://openrouter.ai/api/v1", self.openrouter_key, "openrouter/free")
+            )
+        return targets
+
+    def _resolve_gateway(self, requested_model: str) -> Optional[tuple[str, str, str]]:
+        """Resolve primary (base_url, bearer_key, mapped_model) for OpenAI-compatible gateways."""
+        targets = self._resolve_gateways(requested_model)
+        return targets[0] if targets else None
 
     def _call_openai_gateway(
         self,
@@ -344,10 +349,15 @@ class GeminiProviderAdapter:
             messages.append({"role": "system", "content": serialized.static_prefix})
         messages.append({"role": "user", "content": serialized.dynamic_tail})
 
+        effective_max_tokens = (
+            max(256, max_output_tokens)
+            if gateway_model.startswith("openai/gpt-oss")
+            else max_output_tokens
+        )
         payload: dict[str, Any] = {
             "model": gateway_model,
             "messages": messages,
-            "max_tokens": max_output_tokens,
+            "max_tokens": effective_max_tokens,
             "temperature": temperature,
         }
         headers = {
@@ -552,9 +562,9 @@ class GeminiProviderAdapter:
             )
 
         if not self.api_key:
-            gateway = self._resolve_gateway(profile.model_name)
-            if gateway is not None:
-                base_url, bearer_key, gw_model = gateway
+            gateways = self._resolve_gateways(profile.model_name)
+            last_exc: Optional[Exception] = None
+            for base_url, bearer_key, gw_model in gateways:
                 try:
                     return self._call_openai_gateway(
                         base_url=base_url,
@@ -567,16 +577,20 @@ class GeminiProviderAdapter:
                         max_output_tokens=max_output_tokens,
                         temperature=temperature,
                     )
-                except Exception:
-                    if os.getenv("NEUROROUTE_OFFLINE_FALLBACK", "false").lower() == "true":
-                        return self._simulate_call(
-                            model_name=profile.model_name,
-                            serialized=serialized,
-                            cache_prediction=cache_prediction,
-                            thinking_param=thinking_param,
-                            effort=thinking_effort,
-                        )
-                    raise
+                except Exception as exc:
+                    last_exc = exc
+                    continue
+
+            if last_exc is not None:
+                if os.getenv("NEUROROUTE_OFFLINE_FALLBACK", "false").lower() == "true":
+                    return self._simulate_call(
+                        model_name=profile.model_name,
+                        serialized=serialized,
+                        cache_prediction=cache_prediction,
+                        thinking_param=thinking_param,
+                        effort=thinking_effort,
+                    )
+                raise last_exc
             if os.getenv("NEUROROUTE_OFFLINE_FALLBACK", "false").lower() == "true":
                 return self._simulate_call(
                     model_name=profile.model_name,

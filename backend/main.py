@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from dotenv import load_dotenv
+import httpx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -359,18 +360,24 @@ def create_app(
             selected_ir.risk_level.value,
         )
 
-        exec_res = await cp.runtime.execute(
-            ir=selected_ir,
-            tenant_id=req.tenant_id,
-            force_model=req.force_model,
-            include_static_context=req.include_static_context,
-            simulate=use_simulate,
-            conversation_history=sanitized_history,
-            enable_context_compression=req.enable_context_compression,
-            enable_budget_controller=req.enable_budget_controller,
-            historical_stats=hist_stats,
-            use_rag=req.use_rag,
-        )
+        try:
+            exec_res = await cp.runtime.execute(
+                ir=selected_ir,
+                tenant_id=req.tenant_id,
+                force_model=req.force_model,
+                include_static_context=req.include_static_context,
+                simulate=use_simulate,
+                conversation_history=sanitized_history,
+                enable_context_compression=req.enable_context_compression,
+                enable_budget_controller=req.enable_budget_controller,
+                historical_stats=hist_stats,
+                use_rag=req.use_rag,
+            )
+        except (httpx.HTTPStatusError, httpx.RequestError, RuntimeError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Upstream LLM provider error: {exc}",
+            ) from exc
 
         baseline_cost = exec_res.telemetry.actual_cost_usd + (
             exec_res.counterfactual_replay.estimated_savings_vs_heavy_usd
@@ -463,19 +470,25 @@ def create_app(
         request_id = f"raw-{uuid.uuid4().hex[:10]}"
 
         t0 = time.perf_counter()
-        call_res = await asyncio.to_thread(
-            cp.provider_adapter.call_model,
-            model_name=req.model_name,
-            system_instruction=raw_sys,
-            all_tool_schemas=raw_tools,
-            pruned_tool_schemas=raw_tools,
-            static_context="",
-            user_query=full_user_prompt,
-            thinking_effort="high",
-            max_output_tokens=1024,
-            temperature=0.3,
-            simulate=use_simulate,
-        )
+        try:
+            call_res = await asyncio.to_thread(
+                cp.provider_adapter.call_model,
+                model_name=req.model_name,
+                system_instruction=raw_sys,
+                all_tool_schemas=raw_tools,
+                pruned_tool_schemas=raw_tools,
+                static_context="",
+                user_query=full_user_prompt,
+                thinking_effort="high",
+                max_output_tokens=1024,
+                temperature=0.3,
+                simulate=use_simulate,
+            )
+        except (httpx.HTTPStatusError, httpx.RequestError, RuntimeError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Upstream LLM provider error: {exc}",
+            ) from exc
         latency_ms = round(max(call_res.telemetry.latency_ms, (time.perf_counter() - t0) * 1000.0), 2)
 
         tel = call_res.telemetry
