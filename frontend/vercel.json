@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://binusai-adampi-backend.hf.space/api/$1"
+    }
+  ]
+}
