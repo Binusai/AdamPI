@@ -252,6 +252,14 @@ def create_app(
             )
         return application.state.control_plane
 
+    @application.get("/")
+    def root_status() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "service": "NeuroRoute Inference Control Plane",
+            "health": "/api/health",
+        }
+
     @application.get("/api/health")
     def health() -> dict[str, Any]:
         cp = _cp()
