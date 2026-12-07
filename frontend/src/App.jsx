@@ -56,24 +56,33 @@ export default function App() {
     : "border-[#fde68a] bg-[#fffbeb] text-[#b45309]";
 
   return (
-    <div className="min-h-screen bg-white text-[#1d1d1f]">
-      {/* Sticky 52px Apple-style Frosted Header */}
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#1d1d1f]">
+      {/* Sticky Frosted Header: Two-row clean layout on mobile/tablet, single row on desktop */}
       <header className="frosted-nav sticky top-0 z-30 border-b border-[#d2d2d7]">
-        <div className="mx-auto flex h-[52px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-5">
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab("home")}
-              className="text-[17px] font-semibold tracking-[-0.025em] text-[#1d1d1f] transition-opacity hover:opacity-75"
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-1.5 px-3.5 py-2 sm:px-5 lg:h-[54px] lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:py-0">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab("home")}
+                className="text-[17px] font-semibold tracking-[-0.025em] text-[#1d1d1f] transition-opacity hover:opacity-75"
+              >
+                AdamPI
+              </button>
+              <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#d2d2d7] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6e6e73] xl:inline-block">
+                SNH-AI-02
+              </span>
+            </div>
+
+            {/* Mobile Status Pill */}
+            <span
+              className={`inline-flex shrink-0 whitespace-nowrap items-center rounded-full border px-2 py-0.5 text-[10.5px] font-medium lg:hidden ${modeBadgeClass}`}
             >
-              AdamPI
-            </button>
-            <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#d2d2d7] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6e6e73] xl:inline-block">
-              SNH-AI-02
+              {modeLabel}
             </span>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav className="flex w-full items-center gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:w-auto lg:pb-0">
             {TABS.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -81,7 +90,7 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
                     active
                       ? "bg-[#1d1d1f] text-white"
                       : "text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"

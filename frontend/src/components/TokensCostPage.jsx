@@ -255,8 +255,8 @@ export default function TokensCostPage({ onBackToChat }) {
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-4">
-                    <div className="text-right">
+                  <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-[#f0f0f3] pt-2.5 sm:w-auto sm:border-t-0 sm:pt-0">
+                    <div className="sm:text-right">
                       <div className="font-mono text-[13px] font-semibold text-[#1d1d1f]">
                         {totalTok.toLocaleString()} tok
                       </div>
@@ -266,7 +266,7 @@ export default function TokensCostPage({ onBackToChat }) {
                       </div>
                     </div>
 
-                    <div className="w-[96px] rounded-xl border border-[#d2d2d7] bg-[#f5f5f7] px-3 py-1.5 text-right">
+                    <div className="min-w-[96px] rounded-xl border border-[#d2d2d7] bg-[#f5f5f7] px-3 py-1.5 text-right">
                       <div className="font-mono text-[12.5px] font-semibold text-[#1d1d1f]">
                         {fmtUsd(rec.actual_cost_usd)}
                       </div>

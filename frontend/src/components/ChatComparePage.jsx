@@ -37,6 +37,7 @@ function ChatColumn({
   title,
   subtitle,
   variant, // "neuroroute" | "raw"
+  compareMode,
   messages,
   draft,
   onDraftChange,
@@ -55,10 +56,13 @@ function ChatColumn({
   }, [messages, loading]);
 
   const isNeuro = variant === "neuroroute";
+  const mobileHeightClass = compareMode
+    ? "h-[58dvh] min-h-[380px] max-h-[600px] lg:h-[640px] lg:max-h-none"
+    : "h-[70dvh] min-h-[430px] max-h-[680px] lg:h-[640px] lg:max-h-none";
 
   return (
     <div
-      className={`flex h-[640px] flex-col overflow-hidden rounded-[22px] border border-[#d2d2d7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-300 ${
+      className={`flex ${mobileHeightClass} flex-col overflow-hidden rounded-[20px] border border-[#d2d2d7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-300 sm:rounded-[22px] ${
         variant === "neuroroute" ? "compare-pane-enter" : ""
       }`}
     >
@@ -608,7 +612,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
                 setNeuroDraft(q);
               }
             }}
-            className="max-w-[290px] truncate rounded-full border border-[#d2d2d7] bg-white px-3 py-1 text-[11.5px] text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7]"
+            className="max-w-full truncate rounded-full border border-[#d2d2d7] bg-white px-3 py-1 text-[11.5px] text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7] sm:max-w-[290px]"
           >
             {q}
           </button>
@@ -626,6 +630,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
             title="Standard API (Without AdamPI)"
             subtitle={`Direct ${modelName} call · No Cache · Full Tools · Fixed High Thinking`}
             variant="raw"
+            compareMode={compareMode}
             messages={rawMessages}
             draft={rawDraft}
             onDraftChange={setRawDraft}
@@ -647,6 +652,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
               : "ChatGPT-style workspace powered by AdamPI VQ-IBC & Security Shield"
           }
           variant="neuroroute"
+          compareMode={compareMode}
           messages={neuroMessages}
           draft={neuroDraft}
           onDraftChange={setNeuroDraft}

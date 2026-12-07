@@ -120,32 +120,32 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
         <div className="editorial-grid-bg pointer-events-none absolute inset-0 opacity-35" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/85 to-white" />
 
-        <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 items-center gap-12 px-5 py-16 lg:grid-cols-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 items-center gap-9 px-4 py-10 sm:px-5 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
           {/* Left Editorial Pitch */}
           <div className="lg:col-span-6">
-            <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-[#d2d2d7] bg-white px-3.5 py-1 text-[12px] font-medium text-[#6e6e73] shadow-2xs">
+            <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-[#d2d2d7] bg-white px-3 py-1 text-[11.5px] font-medium text-[#6e6e73] shadow-2xs sm:px-3.5 sm:text-[12px]">
               <span className="dot-pulse h-2 w-2 rounded-full bg-[#0071e3]" />
               <span>AdamPI · Adaptive AI Inference Layer</span>
             </div>
 
-            <h1 className="reveal-up-delay-1 mt-6 text-[40px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#1d1d1f] sm:text-[54px]">
+            <h1 className="reveal-up-delay-1 mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#1d1d1f] sm:mt-6 sm:text-[44px] lg:text-[54px]">
               Stop overpaying
               <br />
               for blind AI calls.
             </h1>
 
-            <p className="reveal-up-delay-2 mt-5 max-w-[520px] text-[16.5px] leading-[1.55] text-[#6e6e73]">
+            <p className="reveal-up-delay-2 mt-4 max-w-[520px] text-[15px] leading-[1.55] text-[#6e6e73] sm:mt-5 sm:text-[16.5px]">
               <strong className="font-medium text-[#1d1d1f]">AdamPI</strong> sits cleanly between your
               product and any LLM API — scrubbing secrets pre-call, offloading math locally, caching
               verified answers at $0, and cutting token burn without lowering accuracy.
             </p>
 
             {/* Primary Navigation CTAs */}
-            <div className="reveal-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="reveal-up-delay-3 mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <button
                 type="button"
                 onClick={onOpenLiveChat}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#0071e3] px-6 py-3 text-[14px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#0077ed] hover:shadow-md"
+                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0071e3] px-6 py-3 text-[14px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#0077ed] hover:shadow-md sm:w-auto"
               >
                 <MessageSquare className="h-4 w-4" strokeWidth={1.75} />
                 Check the Live Working
@@ -158,7 +158,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
               <button
                 type="button"
                 onClick={onOpenSystem}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#d2d2d7] bg-white px-6 py-3 text-[14px] font-medium text-[#1d1d1f] transition-all duration-200 hover:border-[#1d1d1f] hover:bg-[#f5f5f7]"
+                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#d2d2d7] bg-white px-6 py-3 text-[14px] font-medium text-[#1d1d1f] transition-all duration-200 hover:border-[#1d1d1f] hover:bg-[#f5f5f7] sm:w-auto"
               >
                 <Cpu className="h-4 w-4 text-[#6e6e73] group-hover:text-[#1d1d1f]" strokeWidth={1.65} />
                 Check the System
@@ -166,22 +166,22 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
             </div>
 
             {/* Subtle Proof Strip */}
-            <div className="reveal-up-delay-3 mt-9 flex flex-wrap items-center gap-6 border-t border-[#e5e5ea] pt-6">
+            <div className="reveal-up-delay-3 mt-8 grid grid-cols-3 gap-3 border-t border-[#e5e5ea] pt-5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-6 sm:pt-6">
               <div>
-                <div className="font-mono text-[18px] font-semibold text-[#1d1d1f]">Up to 80%</div>
-                <div className="text-[12px] text-[#6e6e73]">Token reduction on math &amp; QA</div>
+                <div className="font-mono text-[15px] font-semibold text-[#1d1d1f] sm:text-[18px]">Up to 80%</div>
+                <div className="text-[11px] text-[#6e6e73] sm:text-[12px]">Token reduction on math &amp; QA</div>
               </div>
-              <div className="h-7 w-px bg-[#e5e5ea]" />
+              <div className="hidden h-7 w-px bg-[#e5e5ea] sm:block" />
               <div>
-                <div className="font-mono text-[18px] font-semibold text-[#1d1d1f]">Zero Leak</div>
-                <div className="text-[12px] text-[#6e6e73]">Pre-call API key &amp; PII mask</div>
+                <div className="font-mono text-[15px] font-semibold text-[#1d1d1f] sm:text-[18px]">Zero Leak</div>
+                <div className="text-[11px] text-[#6e6e73] sm:text-[12px]">Pre-call API key &amp; PII mask</div>
               </div>
-              <div className="h-7 w-px bg-[#e5e5ea]" />
+              <div className="hidden h-7 w-px bg-[#e5e5ea] sm:block" />
               <div>
-                <div className="font-mono text-[18px] font-semibold text-[#1d1d1f]">
+                <div className="font-mono text-[15px] font-semibold text-[#1d1d1f] sm:text-[18px]">
                   {health?.has_live_provider ? "Live Gateway" : "Ready"}
                 </div>
-                <div className="text-[12px] text-[#6e6e73]">Side-by-side comparison</div>
+                <div className="text-[11px] text-[#6e6e73] sm:text-[12px]">Side-by-side comparison</div>
               </div>
             </div>
           </div>
@@ -191,14 +191,14 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
             <div
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
-              className="rounded-[26px] border border-[#d2d2d7] bg-[#f5f5f7]/90 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.06)] backdrop-blur-sm sm:p-6"
+              className="rounded-[22px] border border-[#d2d2d7] bg-[#f5f5f7]/90 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.06)] backdrop-blur-sm sm:rounded-[26px] sm:p-6"
             >
               {/* Scenario Selector Pills */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-                <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#6e6e73]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 sm:pb-4">
+                <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[#6e6e73] sm:text-[11px]">
                   Live Middleware Flow
                 </span>
-                <div className="flex items-center gap-1 rounded-full border border-[#d2d2d7] bg-white p-1">
+                <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-[#d2d2d7] bg-white p-1 sm:rounded-full">
                   {SCENARIOS.map((sc, idx) => (
                     <button
                       key={sc.id}
@@ -207,7 +207,7 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
                         setPaused(true);
                         setActiveIdx(idx);
                       }}
-                      className={`rounded-full px-3 py-1 text-[11.5px] font-medium transition-all ${
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all sm:px-3 sm:text-[11.5px] ${
                         idx === activeIdx
                           ? "bg-[#1d1d1f] text-white"
                           : "text-[#6e6e73] hover:text-[#1d1d1f]"
@@ -220,11 +220,11 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
               </div>
 
               {/* Prompt Input Box */}
-              <div className="rounded-2xl border border-[#d2d2d7] bg-white px-4 py-3">
-                <div className="text-[10.5px] font-medium uppercase tracking-wider text-[#6e6e73]">
+              <div className="rounded-2xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 sm:px-4 sm:py-3">
+                <div className="text-[10px] font-medium uppercase tracking-wider text-[#6e6e73] sm:text-[10.5px]">
                   Incoming Prompt
                 </div>
-                <div className="mt-1 font-mono text-[13px] font-medium text-[#1d1d1f]">
+                <div className="mt-1 break-words font-mono text-[12px] font-medium text-[#1d1d1f] sm:text-[13px]">
                   {scenario.prompt}
                 </div>
               </div>
@@ -234,15 +234,15 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
                 {scenario.steps.map((step) => (
                   <div
                     key={step.tag}
-                    className="flex items-center justify-between rounded-xl border border-[#e5e5ea] bg-white px-3.5 py-2.5 transition-transform duration-200 hover:translate-x-0.5"
+                    className="flex flex-col items-start gap-0.5 rounded-xl border border-[#e5e5ea] bg-white px-3.5 py-2 transition-transform duration-200 hover:translate-x-0.5 sm:flex-row sm:items-center sm:justify-between sm:py-2.5"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="h-2 w-2 rounded-full bg-[#16a34a]" />
-                      <span className="text-[12.5px] font-semibold text-[#1d1d1f]">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#16a34a]" />
+                      <span className="text-[12px] font-semibold text-[#1d1d1f] sm:text-[12.5px]">
                         {step.tag}
                       </span>
                     </div>
-                    <span className="font-mono text-[11.5px] text-[#6e6e73]">
+                    <span className="pl-4 font-mono text-[11px] text-[#6e6e73] sm:pl-0 sm:text-[11.5px]">
                       {step.detail}
                     </span>
                   </div>
@@ -250,27 +250,27 @@ export default function HomePage({ onOpenSystem, onOpenLiveChat, onOpenTokens, o
               </div>
 
               {/* Before vs After Comparison Bar */}
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#d2d2d7] bg-white p-3.5">
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:mt-4 sm:gap-3">
+                <div className="rounded-2xl border border-[#d2d2d7] bg-white p-3 sm:p-3.5">
                   <div className="text-[11px] font-medium text-[#6e6e73]">
                     Without AdamPI
                   </div>
-                  <div className="mt-1 font-mono text-[18px] font-semibold text-[#1d1d1f]">
+                  <div className="mt-0.5 font-mono text-[16px] font-semibold text-[#1d1d1f] sm:mt-1 sm:text-[18px]">
                     {scenario.rawTokens}
                   </div>
-                  <div className="font-mono text-[11.5px] text-[#6e6e73]">
+                  <div className="font-mono text-[11px] text-[#6e6e73] sm:text-[11.5px]">
                     {scenario.rawCost} · Unoptimized
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#0071e3]/35 bg-[#eff6ff]/70 p-3.5">
+                <div className="rounded-2xl border border-[#0071e3]/35 bg-[#eff6ff]/70 p-3 sm:p-3.5">
                   <div className="text-[11px] font-medium text-[#0071e3]">
                     With AdamPI
                   </div>
-                  <div className="mt-1 font-mono text-[18px] font-semibold text-[#0071e3]">
+                  <div className="mt-0.5 font-mono text-[16px] font-semibold text-[#0071e3] sm:mt-1 sm:text-[18px]">
                     {scenario.adampiTokens}
                   </div>
-                  <div className="font-mono text-[11.5px] font-medium text-[#15803d]">
+                  <div className="font-mono text-[11px] font-medium text-[#15803d] sm:text-[11.5px]">
                     {scenario.adampiCost} · {scenario.saved}
                   </div>
                 </div>
