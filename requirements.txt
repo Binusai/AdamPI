@@ -11,3 +11,4 @@ faiss-cpu>=1.8.0
 sentence-transformers>=3.0.0
 networkx>=3.2
 gradio>=4.44.0
+spaces
