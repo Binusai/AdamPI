@@ -8,7 +8,6 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
-  ShieldAlert,
   Square,
   X,
 } from "lucide-react";
@@ -18,13 +17,6 @@ import {
   fetchHealth,
   uploadKbDoc,
 } from "../api";
-
-const STARTER_PROMPTS = [
-  "Calculate 15% of 4200 + 250",
-  "What is our Enterprise Cloud SLA uptime target and credit percentage if uptime drops to 99.85%?",
-  "Summarize why pre-call KV prefix caching matters in 3 crisp bullet points.",
-  "My key is sk-test1234567890abcdef and email is ops@acme.io — explain what you received safely.",
-];
 
 function fmtUsd(val) {
   const num = Number(val || 0);
@@ -593,31 +585,6 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
           )}
         </div>
       )}
-
-      {/* Quick Starter Chips */}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6e6e73]">
-          <ShieldAlert className="h-3.5 w-3.5 text-[#15803d]" strokeWidth={1.5} />
-          PII &amp; Injection Shield Active · Try:
-        </span>
-        {STARTER_PROMPTS.map((q) => (
-          <button
-            key={q}
-            type="button"
-            onClick={() => {
-              if (compareMode) {
-                setRawDraft(q);
-                setNeuroDraft(q);
-              } else {
-                setNeuroDraft(q);
-              }
-            }}
-            className="max-w-full truncate rounded-full border border-[#d2d2d7] bg-white px-3 py-1 text-[11.5px] text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7] sm:max-w-[290px]"
-          >
-            {q}
-          </button>
-        ))}
-      </div>
 
       {/* Main Chat Container: Smoothly Splits 1 -> 2 Columns */}
       <div
