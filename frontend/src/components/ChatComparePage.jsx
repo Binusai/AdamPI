@@ -102,7 +102,7 @@ function ChatColumn({
               </p>
               <p className="text-[13px] leading-relaxed text-[#6e6e73]">
                 {isNeuro
-                  ? "Sends your prompt through VQ-IBC budget allocation, PII redaction, micro-cache lookup, AST math sandbox, and dynamic thinking control."
+                  ? "Sends your prompt through AdamPi VQ-IBC budget allocation, PII redaction, micro-cache lookup, AST math sandbox, and dynamic thinking control."
                   : "Sends your raw prompt, unpruned tool schemas, full conversation history, and fixed high thinking directly to the connected API."}
               </p>
             </div>
@@ -212,8 +212,8 @@ function ChatColumn({
             }}
             placeholder={
               isNeuro
-                ? "Message NeuroRoute Chatbot..."
-                : "Message Raw Baseline Chatbot (no NeuroRoute)..."
+                ? "Message AdamPi Chatbot..."
+                : "Message Raw Baseline Chatbot (without AdamPi)..."
             }
             className="max-h-28 flex-1 resize-none bg-transparent py-1 text-[13.5px] text-[#1d1d1f] placeholder-[#6e6e73] focus:outline-none"
           />
@@ -545,7 +545,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
           <div className="flex flex-wrap items-center gap-5">
             <div>
               <div className="text-[11px] font-medium text-[#6e6e73]">
-                Without NeuroRoute (Left)
+                Without AdamPi (Left)
               </div>
               <div className="font-mono text-[14px] font-semibold text-[#1d1d1f]">
                 {rawTotals.tokens.toLocaleString()} tok · {fmtUsd(rawTotals.cost)}
@@ -553,7 +553,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
             </div>
             <div>
               <div className="text-[11px] font-medium text-[#6e6e73]">
-                With NeuroRoute (Right)
+                With AdamPi (Right)
               </div>
               <div className="font-mono text-[14px] font-semibold text-[#0071e3]">
                 {neuroTotals.tokens.toLocaleString()} tok · {fmtUsd(neuroTotals.cost)}
@@ -623,7 +623,7 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
       >
         {compareMode && (
           <ChatColumn
-            title="Standard API (Without NeuroRoute)"
+            title="Standard API (Without AdamPi)"
             subtitle={`Direct ${modelName} call · No Cache · Full Tools · Fixed High Thinking`}
             variant="raw"
             messages={rawMessages}
@@ -638,13 +638,13 @@ export default function ChatComparePage({ onOpenTokensPage, onTelemetryUpdated }
         <ChatColumn
           title={
             compareMode
-              ? "NeuroRoute Runtime (With Our System)"
-              : "NeuroRoute Assistant"
+              ? "AdamPi Runtime (With Our System)"
+              : "AdamPi Assistant"
           }
           subtitle={
             compareMode
               ? "VQ-IBC Budget + Micro-Cache + AST Math + Pruned Tools + PII Shield"
-              : "ChatGPT-style workspace powered by NeuroRoute VQ-IBC & Security Shield"
+              : "ChatGPT-style workspace powered by AdamPi VQ-IBC & Security Shield"
           }
           variant="neuroroute"
           messages={neuroMessages}

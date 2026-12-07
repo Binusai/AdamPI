@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageSquare } from "lucide-react";
 import { fetchHealth } from "./api";
+import HomePage from "./components/HomePage";
 import CompilerPlayground from "./components/CompilerPlayground";
 import BenchmarkTab from "./components/BenchmarkTab";
 import LiveProbeTab from "./components/LiveProbeTab";
@@ -9,16 +10,17 @@ import ChatComparePage from "./components/ChatComparePage";
 import TokensCostPage from "./components/TokensCostPage";
 
 const TABS = [
+  { id: "home", label: "Home" },
   { id: "playground", label: "Playground" },
   { id: "chat", label: "Chatbot" },
   { id: "tokens", label: "Tokens & Cost" },
   { id: "benchmark", label: "Benchmarks" },
-  { id: "probe", label: "Live API Probe" },
-  { id: "policy", label: "Policy & Ledger" },
+  { id: "probe", label: "Live Probe" },
+  { id: "policy", label: "Ledger" },
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState("playground");
+  const [activeTab, setActiveTab] = useState("home");
   const [health, setHealth] = useState(null);
   const [lastExecutionSimulated, setLastExecutionSimulated] = useState(null);
   const [lastIsLocalCacheHit, setLastIsLocalCacheHit] = useState(false);
@@ -59,9 +61,13 @@ export default function App() {
       <header className="frosted-nav sticky top-0 z-30 border-b border-[#d2d2d7]">
         <div className="mx-auto flex h-[52px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-5">
           <div className="flex shrink-0 items-center gap-2">
-            <span className="text-[17px] font-semibold tracking-[-0.025em] text-[#1d1d1f]">
-              NeuroRoute
-            </span>
+            <button
+              type="button"
+              onClick={() => setActiveTab("home")}
+              className="text-[17px] font-semibold tracking-[-0.025em] text-[#1d1d1f] transition-opacity hover:opacity-75"
+            >
+              AdamPi
+            </button>
             <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#d2d2d7] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6e6e73] xl:inline-block">
               SNH-AI-02
             </span>
@@ -75,7 +81,7 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
                     active
                       ? "bg-[#1d1d1f] text-white"
                       : "text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
@@ -135,6 +141,15 @@ export default function App() {
 
       {/* Main Content */}
       <main>
+        {activeTab === "home" && (
+          <HomePage
+            health={health}
+            onOpenSystem={() => setActiveTab("playground")}
+            onOpenLiveChat={() => setActiveTab("chat")}
+            onOpenTokens={() => setActiveTab("tokens")}
+            onOpenBenchmarks={() => setActiveTab("benchmark")}
+          />
+        )}
         {activeTab === "playground" && (
           <CompilerPlayground
             defaultSimulate={!isLiveMode}
